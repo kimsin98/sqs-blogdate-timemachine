@@ -8,9 +8,13 @@
   if (calendar == null)
     return; // no calendar
 
-  // climb up to the calendar div
-  for (let i = 0; i < 5; i++)
+  // climb up to the calendar div: the nearest ancestor that also holds the month header
+  // (a fixed number of levels broke when Squarespace added a wrapper)
+  const navText = document.querySelector('[data-test="nav-text"]');
+  while (calendar != null && !calendar.contains(navText))
     calendar = calendar.parentElement;
+  if (calendar == null)
+    return; // no month header
 
   const prefix = 'sqs-blogdate-timemachine';
   if (calendar.parentElement.querySelector(`#${prefix}`) != null)
